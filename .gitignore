@@ -20,8 +20,9 @@ __pycache__/
 env/
 venv/
 
-# Large data files
-data/landsat_data/
+# Downloaded datasets and model weights
+/data/*
+!/data/README.md
 
 # Excluded files
 pereira_segmentation_models.py
