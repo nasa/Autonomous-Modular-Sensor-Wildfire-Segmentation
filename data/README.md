@@ -13,7 +13,7 @@ data/
 └── model_weights/
 ```
 
-The processed dataset and weights are separate from the original Level 1B observations. Training on the released patches does not require the original HDF files. To process the observations again, see [the source instructions below](#matching-scenes-masks-and-source-granules).
+The processed dataset and weights are separate from the original Level 1B observations. Training on the released patches does not require the original HDF files. To process the observations again, see [the source instructions below](#accessing-the-original-level-1b-data).
 
 ## Released data
 
@@ -34,9 +34,16 @@ Under `data/ams_data/processed_images_new/`, pair [full scenes](https://drive.go
 
 All 20 filenames are listed in [the processing code](../AMS_dataset_processing.py#L80-L111) and [normalization_constants.json](https://drive.google.com/file/d/1HxCYxo0QYZaEkw0uw9jfMXcG1pIXOnI0/view). The masks align with the processed scenes. Mapping them to native Level 1B pixels requires accounting for the [resampling and cropping](../AMS_dataset_processing.py#L300-L335).
 
+### Accessing the original Level 1B data
+
+- **AMS** — Browse the [NASA AMS flight archive](https://asapdata.arc.nasa.gov/AMS/missions.html) and [request the original data from NASA Ames](https://asapdata.arc.nasa.gov/AMS/order.html). Include the flight number, date and track for each scene in the [training table](#ams-training-scenes).
+- **MASTER** — Sign in with an Earthdata Login to download the two test observations from ORNL DAAC for [SARP 2016](https://data.ornldaac.earthdata.nasa.gov/protected/master/MASTER_SARP_2016/data/MASTERL1B_1662900_12_20160617_2204_2219_V01.hdf) and [FIREX-AQ 2019](https://data.ornldaac.earthdata.nasa.gov/protected/master/MASTER_FIREX_AQ_JulySept_2019/data/MASTERL1B_1981718_09_20190804_0020_0023_V01.hdf).
+
+### Source granule IDs
+
 #### AMS training scenes
 
-The 18 training scenes come from 16 flights. Each flight number links to its NASA mission summary. To [request AMS data](https://asapdata.arc.nasa.gov/AMS/order.html), include the flight number, date and track.
+The 18 training scenes come from 16 flights. Each flight number links to its NASA mission summary.
 
 | Flight | Date (UTC) | Track | Level 1B granule filename |
 | --- | --- | --- | --- |
@@ -61,7 +68,7 @@ The 18 training scenes come from 16 flights. Each flight number links to its NAS
 
 #### MASTER test scenes
 
-The filenames link to ORNL DAAC downloads, which require an Earthdata Login. The granule IDs link to the NASA catalog records.
+The filenames link to the HDF downloads. The granule IDs link to the NASA catalog records.
 
 | Campaign | Level 1B granule filename | NASA CMR granule ID |
 | --- | --- | --- |
