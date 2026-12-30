@@ -19,9 +19,9 @@ The processed dataset and weights are separate from the original Level 1B observ
 
 Each full scene is a 12-channel TIFF with a manually annotated PNG fire mask. Each patch is a 256 × 256 pixel crop paired with its mask. The [scene folders](https://drive.google.com/drive/folders/1wLKez6puQpO8vvLZzGSdKm9tIFTv6pa1) also include three-channel views (`visual_spectrum`, `color_infrared`, `fire_emphasizing`) and individual bands (`infrared`, `swir`, `thermal`).
 
-The released patch counts agree with the saved output in the [classifier training notebook](../train_classifier.ipynb). [Section 3.1 of the paper](https://arxiv.org/html/2601.14475#S3.SS1) reports one additional patch in each split. The hidden macOS `.DS_Store` file in each local image directory accounts for the extra entry in each split that was erroneously included in the paper.
+The released patch counts agree with the saved output in the [classifier training notebook](../train_classifier.ipynb). [Section 3.1 of the paper](https://arxiv.org/html/2601.14475#S3.SS1) reports one additional patch in each split. The hidden macOS `.DS_Store` file in each local image directory accounts for the extra entry in each split that was erroneously included in the original version of the paper.
 
-| Split | Instrument | Full scenes | Released patch pairs | Reported in the paper |
+| Split | Instrument | Full scenes | Released patch pairs | Reported in the original paper |
 | --- | --- | ---: | ---: | ---: |
 | Training | AMS | 18 | 4,258 | 4,259 |
 | Test | MASTER | 2 | 84 | 85 |
