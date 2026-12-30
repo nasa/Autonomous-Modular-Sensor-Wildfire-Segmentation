@@ -35,18 +35,17 @@ def run_inference(full_img, input_img, classifier_model, segmenter_model, frame_
     return 
 
 def main():
-    print('hi')
-    classification_model_all_bands = classifier_model.build_model(3, 'simple', None)
-    classification_model_all_bands.summary()
-    classification_model_all_bands.load_weights('./data/model_weights/enc_16_classification_bands_11,9,2_trial1.keras')
+    classifier = classifier_model.build_model(3, 'simple', None)
+    classifier.summary()
+    classifier.load_weights('./data/model_weights/bands_11_9_2_classifier_trial1.h5')
     seg_model = segmentation_model.get_trimmed_unet_model(3,1)
     seg_model.summary()
-    seg_model.load_weights('./data/model_weights/enc_16_segmentation_bands_11,9,2_trial1.keras')
-    img = dataset_utils.load_tif_image('./data/ams_data/processed_images/labelled_images/complete_images/test/ENHANCED_CLEAN_TIF_AMSL1B_1180104_05_20110722_2000_2003_V01.tif', [], all_bands=True)
+    seg_model.load_weights('./data/model_weights/bands_11_9_2_segmenter_trial1.h5')
+    img = dataset_utils.load_tif_image('./data/ams_data/processed_images_new/labelled_images/complete_images/test/CLEANTIF_TIF_MASTERL1B_1662900_12_20160617_2204_2219_V01.tif', [], all_bands=True)
     frame_rate = 5
     
-    # change the image bands depending on which model is used
-    run_inference(img, img[:,:, [10,8,1]], classification_model_all_bands, seg_model, frame_rate, display_mode='fire_emphasizing')
+    # Both trial 1 models use bands 11, 9 and 2 (one-based).
+    run_inference(img, img[:,:, [10,8,1]], classifier, seg_model, frame_rate, display_mode='fire_emphasizing')
 
 if __name__ == '__main__':
     main()
